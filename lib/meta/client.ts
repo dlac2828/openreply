@@ -970,7 +970,10 @@ export async function subscribeInstagramAccountToWebhooks(
         Authorization: `Bearer ${accessToken}`,
       },
       body: JSON.stringify({
-        subscribed_fields: ["comments", "messages"],
+        // messaging_postbacks carries DM button taps. Unified login (Facebook
+        // Graph) delivers them only under this field, so without it a tap on
+        // an opening-DM button never reaches /api/webhook.
+        subscribed_fields: ["comments", "messages", "messaging_postbacks"],
       }),
     }
   );
